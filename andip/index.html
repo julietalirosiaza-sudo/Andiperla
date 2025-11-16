@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andiperla - Turismo en Santa Cruz</title>
+  <style>
+    :root {
+      --azul: #005f99;
+      --verde: #4CAF50;
+      --negro: #222;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f0f8fc;
+      color: #333;
+    }
+
+    nav {
+      background-color: var(--azul);
+      color: white;
+      padding: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      display: none;
+      padding: 2rem 1rem;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    header img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto 1rem;
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: var(--azul);
+    }
+
+    h2 {
+      border-bottom: 2px solid var(--azul);
+      padding-bottom: 0.3rem;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    .button-container {
+      text-align: center;
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .button-container button {
+      background-color: var(--verde);
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .button-container button:hover {
+      background-color: #388e3c;
+    }
+
+  
+
+    .image-gallery,
+    .about-images,
+    .santacruz-images,
+    .contact-images {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .image-gallery img,
+    .about-images img,
+    .santacruz-images img,
+    .contact-images img {
+      width: 300px;
+      max-width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    ul {
+      list-style-type: disc;
+      margin-left: 2rem;
+    }
+
+    footer {
+      background-color: var(--negro);
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .button-container button {
+        width: 90%;
+        font-size: 1.1rem;
+      }
+
+      .image-gallery img,
+      .about-images img,
+      .santacruz-images img,
+      .contact-images img {
+        width: 100%;
+        height: auto;
+      }
+    }
+
+    .recorrido {
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 2rem auto;
+  max-width: 800px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.recorrido h3 {
+  color: #005f99;
+  margin-bottom: 1rem;
+}
+
+.recorrido p {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.recorrido img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 5px;
+  margin-top: 0.5rem;
+}
+
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" onclick="show('inicio')">Inicio</a>
+  <a href="#" onclick="show('sobre')">Sobre Nosotros</a>
+  <a href="#" onclick="show('santacruz')">Santa Cruz</a>
+  <a href="#" onclick="show('impacto')">Impacto Social y Ambiental</a>
+  <a href="#" onclick="show('contacto')">Contactate con nosotros</a>
+
+</nav>
+
+<section id="inicio" class="active">
+  <header>
+    <img src="img/logo.png" alt="Logo de Andiperla">
+    <h1>Andiperla</h1>
+    <p style="text-align:center;">
+      Empresa de turismo especializada en parques nacionales y especies animales típicas de Santa Cruz.
+      Ofrecemos recorridos educativos por los glaciares y naturaleza de la provincia.
+    </p>
+  </header>
+  <div class="button-container">
+    <button onclick="show('recorridos')">Recorridos</button>
+    <button onclick="show('especies')">Especies Animales</button>
+  </div>
+</section>
+
+<section id="sobre">
+  <h2>¿Por qué “Andiperla”?</h2>
+  <p>
+    Nuestra empresa lleva el nombre de una especie de plecóptero de la familia Gripopterygidae que habita en los glaciares de la Patagonia.
+    Conocido como el Dragón de la Patagonia, este insecto vive toda su vida en el hielo. Es símbolo de resistencia, adaptación y equilibrio,
+    valores que queremos reflejar en nuestra empresa.
+  </p>
+  <div class="about-images">
+    <img src="img/andiperla.jpg" alt="Andiperla">
+    <img src="img/equipo.png" alt="Equipo Andiperla">
+    <img src="img/naturaleza.jpg" alt="Glaciar y naturaleza">
+  </div>
+
+  <h2>Misión</h2>
+  <p>
+    A través de nuestros recorridos por los parques nacionales de Santa Cruz, presentamos sus glaciares y especies típicas.
+    Educamos sobre temas que muchas veces se desconocen, y promovemos una relación respetuosa con la tierra.
+
+  </p>
+
+  <h2>Visión</h2>
+  <p>
+    Queremos lograr volver a valorar al mundo y su naturaleza. Admirar sus recursos naturales, su flora y fauna.
+    Hacer del mundo un lugar mejor y concientizar acerca de cómo hay que cuidarlo.
+      </p>
+
+  <h2>Valores</h2>
+  <ul>
+    <li>Conciencia ambiental y empatía hacia la naturaleza</li>
+    <li>Educación constante en cada recorrido</li>
+    <li>Actividades como "Granito de Tierra" para plantar especies nativas</li>
+  </ul>
+</section>
+
+<section id="recorridos" style="background: #f4f9fb; padding: 3rem 2rem;">
+  <h2 style="color: #005f99; text-align: center; margin-bottom: 2rem;">Nuestros Recorridos</h2>
+
+  <div class="recorrido">
+    <h3>Tour Monte León</h3>
+    <p>Este recorrido tiene una duración de todo el día, realizandose con una camioneta 4x4 y haciendo paradas por el Parque Nacional Monte León. Se pueden ver pingüinos, lobos marinos, guanacos y paisajes impresionantes.    </p>
+    <p>Partida desde la ciudad de El Calafate. 
+      Precios a partir de los $180.000 ARS    </p>
+    <img src="img/monte leon.jpg" alt="Mone León">
+  </div>
+
+  <div class="recorrido">
+    <h3>Tour El Chaltén</h3>
+    <p>El recorrido dura todo el día, partiendo desde El Calafate hacia El Chaltén. Tiene city tour, guías y tiempos libres para recorrer y almorzar. Se visita el Monte Fitz Roy, el Mirador de los Cóndores y principales atractivos del centro de El Chaltén.
+    </p>
+    <p>Partida desde la ciudad de El Chaltén o El Calafate. 
+      Precios a partir de los $120.000 ARS    </p>
+    <img src="img/chalten.jpeg" alt="El Chaltén">
+  </div>
+
+  <div class="recorrido">
+    <h3>Tour Andiperla del Lago Argentino</h3>
+    <p>Es un recorrido que se da durante todo el día, el cual bordea el Lago Argentino, reconociendo distintas especies como Huemul, Guanaco, Puma, Zorro gris, Zorrino patagónico, Mara, Cóndor Andino, Carpintero negro patagónico, entre otros 
+    </p>
+    <p>También está incluído el recorrido en el Parque Nacional Los Glaciares, donde podremos ir por las pasarelas del glaciar Perito Moreno
+      Partida desde la ciudad de El Calafate. 
+      Precios a partir de los $120.000 ARS    </p>
+    <img src="img/lago.jpg" alt="Lago Argentino">
+  </div>
+
+  <div class="recorrido">
+    <h3>Tour Andiperla de Chorrillo del Salto</h3>
+    <p>El recorrido dura aproximadamente unas 4-6 horas, el cual tiene tres dificultades:
+      Dificultad baja: ideal para gente mayor o para familias con niños pequeños.
+      Dificultad media: ideal para toda la familia. 
+      Dificultad alta: ideal para adultos experimentados. Prohibido para niños menores a 10 años.
+          </p>
+          <p>Partida desde la ciudad de El Chaltén o El Calafate. 
+
+            Precios a partir de los $100.000 ARS</p>
+    <img src="img/chorrillo.jpg" alt="Chorrillo del Salto">
+  </div>
+</section>
+
+
+<section id="especies">
+  <h2>Especies Animales de Santa Cruz</h2>
+  <p>
+    Durante nuestros recorridos conocerás animales nativos como el guanaco, el cóndor andino y el zorro patagónico.
+    Enseñamos sobre su rol en el ecosistema y su conservación.
+  </p>
+  <div class="image-gallery">
+    <img src="img/condor.jpeg" alt="Cóndor">
+    <img src="img/guanaco.jpg" alt="Guanaco">
+    <img src="img/zorro patagonico.jpg" alt="Zorro Patagónico">
+
+  </div>
+
+  <h3>Zorro Patagónico</h3>
+  <p>El zorro gris patagónico  es un mamífero placentario perteneciente a la familia Canidae. Está distribuido en ambos lados de la cordillera de los Andes, abarcando Chile y Argentina. Fue introducido en 1953 en la isla Tierra de Fuego para controlar a los conejos europeos que se habían vuelto una especie dañina en la ecología de la zona..
+  </p>
+
+  <h3>Cóndor</h3>
+  <p>El cóndor andino es una de las aves voladoras mas grandes del mundo, pertenece a la familia Cathartidae. Se distribuye a lo largo de la cordillera de los Andes, desde Venezuela hasta  Tierra del Fuego, incluyendo la region andina de Santa Cruz. Se alimenta principalmente de carroña, cumpliendo un papel fundamental en el equipo ecológico. Posee un plumaje negro con plumas blancas en el cuello y alas , y una envergadura que puede superar los 3 metros. Es considerado un símbolo cultural
+  </p>
+
+  <h3>Guanaco</h3>
+  <p>El guanaco es un mamífero herbívoro perteneciente a la familia Camelidae. Habita en zonas abiertas y áridas de Sudamérica, siendo común en la estepa patagónica de la provincia de Santa Cruz. Se alimenta de pastos, arbustos y hierbas, adaptándose a ambientes con escasa vegetación. Posee un pelaje espeso de color marrón claro con el vientre blanco, que lo protege del frío y del viento.. .</p>
+</section>
+
+<section id="santacruz">
+  <h2>Provincia de Santa Cruz</h2>
+  <p>
+    Santa Cruz está ubicada en la Patagonia Argentina. Es una de las provincias más grandes y menos pobladas.
+    Su capital es Río Gallegos. Cuenta con atractivos como el Parque Nacional Los Glaciares, la Cueva de las Manos y la Cordillera de los Andes.La provincia tiene una superficie de aproximadamente 243.943 km² y está ubicada en la región patagónica, con clima frío y árido, relieve de meseta andina y costa atlántica. Su territorio combina mesetas, costa y zonas andinas. El turismo es la tercera actividad económica más importante de la provincia, con fuertes ingresos y generación de más de 7 000 empleos directos. Los principales atractivos son el Glaciar Perito Moreno, el Parque Nacional Los Glaciares, la pesca deportiva, estancias rurales, turismo de aventura y arqueología.
+  </p>
+  <p>
+    Es un destino clave para el turismo de naturaleza, observación de fauna, trekking, y aventura.
+    Sus paisajes son imponentes y únicos.
+  </p>
+  <div class="santacruz-images">
+    <img src="img/paisaje.jpg" alt="Paisaje Santa Cruz">
+    <img src="img/cueva.jpg" alt="Cueva de las Manos">
+    <img src="img/mapa.jpg" alt="Mapa de Santa Cruz">
+  </div>
+</section>
+
+<!-- NUEVA SECCIÓN: CONTACTO -->
+<section id="contacto">
+  <h2>Contactate con nosotros</h2>
+  <p style="text-align:center; font-size:1.2rem;">
+    📞 <strong>+54 9 11 2385-4479</strong>
+  </p>
+  <p style="text-align:center; font-weight: bold; color: var(--verde); font-size: 1.3rem;">
+    Hacé tu reserva
+  </p>
+
+  <div class="contact-images">
+    <img src="img/llamada.png" alt="Atención telefónica">
+    <img src="img/turistas.png" alt="Turistas felices">
+  </div>
+</section>
+
+<section id="impacto">
+  <h2>Impacto Ambiental</h2>
+  <p>
+    En Andiperla entendemos que el turismo debe ser una herramienta para cuidar, proteger y educar sobre el medio ambiente. Nos comprometemos con una <strong>visión sustentable</strong>, donde cada experiencia turística tenga un impacto positivo tanto en el entorno natural como en las comunidades locales.
+  </p>
+  <p>
+    Nuestro enfoque de <strong>responsabilidad social empresarial</strong> se basa en prácticas responsables, minimización de huella ecológica y educación ambiental constante. Además, colaboramos con programas locales de conservación y guías especializados.
+  </p>
+
+  <div class="santacruz-images">
+    <img src="img/fauna.png" alt="Recomendaciones con fauna silvestre">
+    <img src="img/fechas.png" alt="Prevención de incendios forestales">
+    <img src="img/cuidado.png" alt="Recomendaciones en reservas naturales">
+  </div>
+
+  <p style="margin-top:2rem;">
+    A través de estas campañas educativas y de concientización, fomentamos el respeto por la biodiversidad, la prevención de incendios forestales y el uso responsable de los espacios naturales. Cuidar el ambiente es una tarea de todos.
+  </p>
+  <h2> Impacto Social </h2>
+  <p> Como queremos marcar nuestra huella en nuestro planeta, también queremos hacerlo para la sociedad. Tenemos un gran interés en poder hacer nuestros recorridos accesibles, para que todos tengan la posibilidad de vivir esta gran experiencia con nosotros. Nos hacemos responsables de otorgar servicio médico en todos nuestros recorridos, sillas de ruedas y todo lo que se crea necesario para que toda persona pueda hacer los recorridos con nosotros.</p>
+   <img src="img/accesibilidaddd.jpg" alt="Accesibilidad">
+</section>
+
+
+<footer>
+  © 2025 Andiperla. Todos los derechos reservados.
+</footer>
+
+<script>
+  function show(id) {
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+</script>
+
+</body>
+</html>
